@@ -29,3 +29,7 @@ Push to `main`. GitHub Actions builds the site and publishes it to GitHub Pages,
 The design follows the [Taste Skill](https://github.com/Leonxlnx/taste-skill) ("cinema" direction) and [Vercel's Web Interface Guidelines](https://github.com/vercel-labs/agent-skills). Local copies of these Claude skills are installed in `.claude/skills/`, which is excluded from git.
 
 The typeface is Instrument Sans, licensed under the SIL Open Font License (`public/fonts/OFL.txt`).
+
+## Comparing versions (local only)
+
+Saved versions are git tags `v1`, `v2`, `v3` ... Run `npm run versions` to build each one and open a switcher at http://127.0.0.1:5100 (buttons or keys 1–9, plus a width picker for phone/tablet views). Nothing here is deployed: the script lives in `scripts/` and its output in `.versions/` is git-ignored. To save a new version, commit and then `git tag v5`.
