@@ -98,6 +98,7 @@ export function Projects() {
               <li key={s}>{s}</li>
             ))}
           </ul>
+          {project.credits && <p className="mt-4 text-[0.9375rem] text-muted">{project.credits}</p>}
           {project.code && (
             <a className="link mt-5 inline-block font-[560]" href={project.code} target="_blank" rel="noreferrer">
               View Code on GitHub

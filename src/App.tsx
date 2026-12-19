@@ -1,7 +1,6 @@
 import { Contact } from './components/Contact'
 import { Experience } from './components/Experience'
 import { Header } from './components/Header'
-import { Highlights } from './components/Highlights'
 import { Opening } from './components/Opening'
 import { Projects } from './components/Projects'
 import { Scholarship } from './components/Scholarship'
@@ -22,7 +21,6 @@ export default function App() {
       <Header />
       <main id="main">
         <Opening />
-        <Highlights />
         <div id="work">
           <SkyVision />
           <Trackifly />

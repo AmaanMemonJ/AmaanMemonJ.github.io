@@ -17,15 +17,12 @@ const img = (name: string, alt: string, width: number, height: number): Photo =>
 export const photos = {
   speech: img('speech', 'Amaan Memon at the lectern giving the student speech at the graduation ceremony', 1600, 1064),
   graduation: img('graduation', 'Amaan in graduation gown and cap, holding flowers in front of the University of Debrecen main building', 1200, 1600),
-  diploma: img('diploma', 'Amaan in a suit holding his diploma by a lake in Debrecen', 1200, 1600),
-  portrait: img('portrait', 'Portrait of Amaan Memon outdoors with mountains behind him', 1200, 1600),
   presenting: img('presenting', 'Amaan presenting in front of a slide that says any questions', 1280, 960),
-  hackathonDebrecen: img('hackathon-debrecen', 'Hackathon teams working on laptops around a table', 1600, 1067),
   sc900: img('sc900-classroom', 'Classroom set up for the Microsoft SC-900 Security, Compliance and Identity course', 1200, 1600),
   skyvisionStage: img('skyvision-stage', 'The SkyVision team presenting cloud classification results on stage', 800, 533),
   skyvisionGroup: img('skyvision-group', 'Participants of the TU Berlin Machine Learning Hackathon in front of the projection screens', 800, 533),
-  debrecenTeam: img('debrecen-team', 'Amaan with three teammates holding a certificate at the University of Debrecen innovation centre', 1152, 1536),
-  headshot: img('headshot', 'Head-and-shoulders portrait of Amaan Memon', 640, 640),
+  portraitCircle: img('portrait-circle', 'Portrait of Amaan Memon outdoors with snowy mountains behind him', 640, 640),
+  pitch: img('pitch-night-rides', 'Amaan on stage pitching Éjjeli Méh, a community-powered night ride idea, to an audience at the University of Debrecen', 1612, 1260),
   graduationStage: img('graduation-stage', 'Amaan in academic gown and cap holding his diploma folder at the University of Debrecen graduation, with guests watching from the balcony', 1452, 1556),
   mazePoster: img('maze-poster', 'Unity editor showing many maze copies where the agent trains in parallel', 1280, 720),
   trackify: img('trackify', 'Trackifly dashboard with tracked prices, upcoming trips and an AI insight about a flight price drop', 800, 376),
@@ -59,13 +56,6 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/amaan-memon-023239b6/',
   lookingFor: 'I’m open to working-student and internship roles, research and applied AI projects, and collaborations in machine learning and AI.',
 }
-
-export const highlights = [
-  { photo: photos.skyvisionStage, title: 'Winner, TU Berlin ML Hackathon', when: 'December 2026', href: '#skyvision' },
-  { photo: photos.graduationStage, title: 'BSc Computer Science, Excellent (4.76/5.00)', when: 'University of Debrecen, 2026', href: '#education' },
-  { photo: photos.sc900, title: 'Microsoft SC-900 instructor', when: 'Spring 2025 and 2026', href: '#teaching' },
-  { photo: photos.diploma, title: 'Stipendium Hungaricum scholar', when: '2022 – 2026', href: '#scholarship' },
-]
 
 export const skyvision = {
   title: 'SkyVision',
@@ -104,6 +94,7 @@ export type Project = {
   photo?: Photo
   video?: { src: string; poster: Photo; caption: string }
   facts?: string[]
+  credits?: string
 }
 
 export const moreProjects: Project[] = [
@@ -111,7 +102,7 @@ export const moreProjects: Project[] = [
     id: 'maze',
     name: 'Reinforcement learning maze solver',
     when: 'Late 2023',
-    text: 'An agent in Unity that learns its way out of a maze by trial and error. Each step costs a little, hitting a wall ends the episode with a penalty and reaching the exit earns a big reward, so the agent learns to take the shortest path. I trained it with PPO in Unity ML-Agents across many maze copies at once.',
+    text: 'An agent in Unity that learns its way out of a maze by trial and error. Each step costs a little, hitting a wall ends the episode with a penalty and reaching the exit earns a big reward, so the agent learns to take the shortest path. We trained it with PPO in Unity ML-Agents across many maze copies at once.',
     facts: [
       'Mean reward rose from about −450 to over +30',
       'Average episode fell from 300+ steps to about 20',
@@ -123,6 +114,7 @@ export const moreProjects: Project[] = [
       caption: 'Training run: mazes in Unity, the trainer log and the TensorBoard curves.',
     },
     stack: ['C#', 'Unity ML-Agents', 'PPO', 'Python', 'TensorBoard'],
+    credits: 'Built with Azish Ahmad Khan.',
     code: 'https://github.com/AmaanMemonJ/IntrotoRLMAZE',
   },
   {
@@ -170,8 +162,7 @@ export const teaching = {
   strip: [
     { photo: photos.sc900, caption: 'SC-900 classroom, University of Debrecen' },
     { photo: photos.presenting, caption: 'Presenting at a hackathon' },
-    { photo: photos.hackathonDebrecen, caption: 'Hackathon teams at work' },
-    { photo: photos.debrecenTeam, caption: 'With my team at the University of Debrecen innovation centre' },
+    { photo: photos.pitch, focus: '85% 30%', caption: 'Pitching Éjjeli Méh (“Night Bee”), a community night-ride idea, at the University of Debrecen' },
   ],
   roles: [
     {

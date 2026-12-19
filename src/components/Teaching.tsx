@@ -14,7 +14,7 @@ export function Teaching() {
       <div className="strip mt-8" tabIndex={0} aria-label="Photos from teaching and events, scroll sideways for more">
         {teaching.strip.map((s) => (
           <figure key={s.caption} className="relative m-0 min-w-0">
-            <Img photo={s.photo} sizes="(min-width: 1024px) 25vw, 80vw" className="h-[clamp(18rem,34vw,30rem)] w-full object-cover" />
+            <Img photo={s.photo} sizes="(min-width: 1024px) 34vw, 80vw" className="h-[clamp(18rem,34vw,30rem)] w-full object-cover" style={s.focus ? { objectPosition: s.focus } : undefined} />
             <figcaption className="absolute bottom-3 left-3 right-3 w-fit rounded bg-white/90 px-2.5 py-1 text-sm leading-snug text-ink">
               {s.caption}
             </figcaption>

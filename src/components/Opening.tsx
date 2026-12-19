@@ -24,7 +24,7 @@ export function Opening() {
     <section id="top" aria-labelledby="opening-title" className="px-[clamp(1.25rem,3.8vw,6rem)] pt-[clamp(2rem,5vw,5rem)]">
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-[clamp(2rem,5vw,6rem)] gap-y-7 md:grid-cols-[auto_minmax(0,1fr)]">
         <Img
-          photo={photos.headshot}
+          photo={photos.portraitCircle}
           priority
           sizes="(min-width: 768px) 16rem, 10rem"
           className="aspect-square w-[clamp(9rem,22vw,17rem)] rounded-full object-cover shadow-[0_0_0_1px_var(--color-line)]"

@@ -1,14 +1,11 @@
-import { photos, profile } from '../data/portfolio'
+import { profile } from '../data/portfolio'
 import { Github, Linkedin } from './BrandIcons'
-import { Img } from './Img'
 
-/** The enquiry: what I'm looking for sits right beside the action. */
+/** The enquiry: what I'm looking for, then the ways to reach me. */
 export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="px-[clamp(1.25rem,3.8vw,6rem)] pt-[clamp(5rem,11vw,12rem)] pb-[clamp(4rem,8vw,8rem)]">
-      <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-[clamp(1.5rem,4vw,5rem)] md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)]">
-        <Img photo={photos.portrait} sizes="(min-width: 768px) 30vw, 70vw" className="aspect-[4/5] w-full max-w-[22rem] rounded-md object-cover object-[50%_30%]" />
-
+      <div className="max-w-[48rem]">
         <div>
           <h2 id="contact-title" className="text-[clamp(2.25rem,5vw,5rem)] leading-none">
             Let’s Talk
