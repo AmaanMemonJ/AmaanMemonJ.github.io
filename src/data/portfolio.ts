@@ -20,6 +20,7 @@ export const photos = {
   sc900: img('sc900-classroom', 'Classroom set up for the Microsoft SC-900 Security, Compliance and Identity course', 1200, 1600),
   skyvisionStage: img('skyvision-stage', 'The SkyVision team presenting cloud classification results on stage', 800, 533),
   skyvisionGroup: img('skyvision-group', 'Participants of the TU Berlin Machine Learning Hackathon in front of the projection screens', 800, 533),
+  portrait: img('portrait', 'Portrait of Amaan Memon outdoors with snowy mountains behind him', 1200, 1600),
   portraitCircle: img('portrait-circle', 'Portrait of Amaan Memon outdoors with snowy mountains behind him', 640, 640),
   pitch: img('pitch-night-rides', 'Amaan on stage pitching Éjjeli Méh, a community-powered night ride idea, to an audience at the University of Debrecen', 1612, 1260),
   diploma: img('diploma', 'Amaan in a suit holding his diploma by a lake in Debrecen', 1200, 1600),
@@ -223,16 +224,27 @@ export const experience: TimelineItem[] = [
 ]
 
 export const skills = [
-  { area: 'Machine learning & AI', items: 'TensorFlow, computer vision (CLIP, DINOv2, ConvNeXt), transfer learning, model ensembling, reinforcement learning, LLM integration (Gemini)', usedIn: 'SkyVision, Trackifly, maze solver' },
-  { area: 'Programming', items: 'Python, Java, JavaScript, SQL, C, C++, C#, Racket, MATLAB', usedIn: 'Coursework and every project here' },
-  { area: 'Data', items: 'NumPy, Matplotlib, data analysis, statistical analysis, data visualisation', usedIn: 'SkyVision exploratory analysis' },
-  { area: 'Software engineering', items: 'Git and GitHub, REST APIs, data pipelines, Docker, Linux, web development', usedIn: 'Trackifly, Nationalize API client' },
-  { area: 'Project tools', items: 'Jira Cloud, Confluence, Jira REST API, reporting and automation', usedIn: 'Jira worklog automation' },
-  { area: 'Security', items: 'Microsoft security, compliance and identity. IT Specialist: Network Security certification (Certiport, 2025)', usedIn: 'SC-900 teaching' },
+  {
+    icon: 'ai',
+    area: 'Machine learning & AI',
+    items: ['TensorFlow', 'Computer vision', 'CLIP', 'DINOv2', 'ConvNeXt', 'Transfer learning', 'Model ensembling', 'Reinforcement learning', 'LLM integration (Gemini)'],
+    usedIn: 'SkyVision, Trackifly, maze solver',
+  },
+  { icon: 'code', area: 'Programming', items: ['Python', 'Java', 'JavaScript', 'SQL', 'C', 'C++', 'C#', 'Racket', 'MATLAB'], usedIn: 'Coursework and every project here' },
+  { icon: 'data', area: 'Data', items: ['NumPy', 'Matplotlib', 'Data analysis', 'Statistics', 'Data visualisation'], usedIn: 'SkyVision exploratory analysis' },
+  { icon: 'eng', area: 'Software engineering', items: ['Git & GitHub', 'REST APIs', 'Data pipelines', 'Docker', 'Linux', 'Web development'], usedIn: 'Trackifly, Nationalize API client' },
+  { icon: 'tools', area: 'Project tools', items: ['Jira Cloud', 'Confluence', 'Jira REST API', 'Reporting & automation'], usedIn: 'Jira worklog automation' },
+  {
+    icon: 'security',
+    area: 'Security',
+    items: ['Microsoft security, compliance & identity', 'IT Specialist: Network Security (Certiport, 2025)'],
+    usedIn: 'SC-900 teaching',
+  },
 ]
 
+/** level: CEFR step from 1 (A1) to 6 (C2). */
 export const languages = [
-  { name: 'English', level: 'C1 (IELTS 7.5)' },
-  { name: 'German', level: 'A2, actively learning' },
-  { name: 'Hungarian', level: 'A2' },
+  { name: 'English', level: 'C1', note: 'IELTS 7.5', step: 5 },
+  { name: 'German', level: 'A2', note: 'actively learning', step: 2 },
+  { name: 'Hungarian', level: 'A2', note: '', step: 2 },
 ]

@@ -52,14 +52,14 @@ export function Experience() {
               {bsc.grade}
               <span className="ml-2 text-[0.4em] font-[470] tracking-normal text-muted">{bsc.scale}</span>
             </span>
-            <span className="text-[clamp(1.25rem,1.8vw,1.75rem)] font-[620] text-bronze">{bsc.classification}</span>
+            <span className="text-[clamp(1.25rem,1.8vw,1.75rem)] font-[620] text-accent">{bsc.classification}</span>
           </p>
           <p className="mt-3 max-w-[52ch] text-muted">{bsc.gradeNote}</p>
 
           <ul className="mt-6 max-w-[56ch] border-t border-line">
             {bsc.points.map((pt) => (
               <li key={pt} className="flex gap-3 border-b border-line py-3">
-                <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-bronze" />
+                <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent" />
                 <span>{pt}</span>
               </li>
             ))}

@@ -20,9 +20,9 @@ type Item = { icon: string; text: string }
 /** A compact card: icon heading, then the items in one or two columns depending on the card's own width. */
 function Card({ title, icon: Icon, items, children }: { title: string; icon: LucideIcon; items: Item[]; children?: React.ReactNode }) {
   return (
-    <div className="@container rounded-xl border border-line bg-white p-[clamp(1.25rem,2vw,1.75rem)] shadow-[0_1px_2px_rgb(28_25_23/0.04),0_8px_24px_-12px_rgb(28_25_23/0.08)]">
+    <div className="@container rounded-xl border border-line bg-white p-[clamp(1.25rem,2vw,1.75rem)] shadow-[0_1px_2px_rgb(15_23_42/0.04),0_8px_24px_-12px_rgb(15_23_42/0.08)]">
       <h2 className="flex items-center gap-3 text-[clamp(1.0625rem,1.3vw,1.25rem)] font-[620]">
-        <span aria-hidden="true" className="grid size-9 place-items-center rounded-lg bg-bronze/10 text-bronze">
+        <span aria-hidden="true" className="grid size-9 place-items-center rounded-lg bg-accent/10 text-accent">
           <Icon size={19} strokeWidth={1.9} />
         </span>
         {title}
@@ -32,7 +32,7 @@ function Card({ title, icon: Icon, items, children }: { title: string; icon: Luc
           const ItemIcon = ICONS[icon] ?? Sparkles
           return (
             <li key={text} className="flex items-start gap-2.5 text-[0.9875rem] leading-snug">
-              <ItemIcon aria-hidden="true" size={17} strokeWidth={1.9} className="mt-[0.1em] shrink-0 text-bronze" />
+              <ItemIcon aria-hidden="true" size={17} strokeWidth={1.9} className="mt-[0.1em] shrink-0 text-accent" />
               <span>{text}</span>
             </li>
           )
@@ -48,18 +48,25 @@ export function Opening() {
   return (
     <section id="top" aria-labelledby="opening-title" className="px-(--gutter) pt-[clamp(2rem,5vw,5rem)]">
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-[clamp(2rem,5vw,6rem)] gap-y-7 md:grid-cols-[auto_minmax(0,1fr)]">
-        <Img
-          photo={photos.portraitCircle}
-          priority
-          sizes="(min-width: 768px) 16rem, 10rem"
-          className="aspect-square w-[clamp(9rem,22vw,17rem)] rounded-full object-cover shadow-[0_0_0_1px_var(--color-line)]"
-        />
+        {/* Phones get the full-width upright portrait; wider screens get the circle. */}
+        <picture className="block">
+          <source media="(max-width: 767px)" srcSet={photos.portrait.src} width={photos.portrait.width} height={photos.portrait.height} />
+          <img
+            src={photos.portraitCircle.src}
+            alt={photos.portraitCircle.alt}
+            width={photos.portraitCircle.width}
+            height={photos.portraitCircle.height}
+            fetchPriority="high"
+            decoding="async"
+            className="w-full aspect-[4/5] rounded-xl object-cover object-[50%_62%] md:aspect-square md:w-[clamp(11rem,20vw,17rem)] md:rounded-full md:object-center md:shadow-[0_0_0_1px_var(--color-line)]"
+          />
+        </picture>
 
         <div className="max-w-[62ch]">
           <h1 id="opening-title" className="text-[clamp(2.5rem,5.2vw,4.75rem)] leading-[0.98] font-[560] tracking-[-0.025em] [overflow-wrap:anywhere]">
             {profile.name}
           </h1>
-          <p className="mt-3 text-[clamp(1.125rem,1.5vw,1.4375rem)] font-[560] text-bronze">{profile.role}</p>
+          <p className="mt-3 text-[clamp(1.125rem,1.5vw,1.4375rem)] font-[560] text-accent">{profile.role}</p>
           <div className="mt-5 space-y-3 text-[clamp(1.0625rem,1.2vw,1.1875rem)] leading-relaxed text-ink/90">
             {profile.about.map((p) => (
               <p key={p}>{p}</p>
@@ -88,7 +95,7 @@ export function Opening() {
         <Card title="Open To" icon={Compass} items={profile.openTo}>
           <div className="mt-5 flex flex-wrap items-center gap-1.5 border-t border-line pt-4">
             <span className="mr-1 inline-flex items-center gap-1.5 text-[0.875rem] font-[590]">
-              <CodeXml aria-hidden="true" size={16} className="text-bronze" /> Tech stack
+              <CodeXml aria-hidden="true" size={16} className="text-accent" /> Tech stack
             </span>
             {profile.techStack.map((t) => (
               <span key={t} className="rounded-md bg-mist px-2 py-0.5 text-[0.8125rem] font-[520] text-ink/85">

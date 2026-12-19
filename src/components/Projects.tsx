@@ -53,7 +53,7 @@ export function Projects() {
                   selected ? 'text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
-                <span className={`text-[clamp(1.125rem,1.5vw,1.375rem)] leading-snug ${selected ? 'font-[590] underline decoration-bronze decoration-2 underline-offset-[.3em]' : 'font-[470]'}`}>
+                <span className={`text-[clamp(1.125rem,1.5vw,1.375rem)] leading-snug ${selected ? 'font-[590] underline decoration-accent decoration-2 underline-offset-[.3em]' : 'font-[470]'}`}>
                   {p.name}
                 </span>
                 <span className="text-sm">{p.when}</span>

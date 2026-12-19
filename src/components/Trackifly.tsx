@@ -34,7 +34,7 @@ export function Trackifly() {
               <Img photo={photos.trackify} sizes="(min-width: 1024px) 50vw, 100vw" className="block w-full rounded-md shadow-[0_0_0_1px_var(--color-line)]" />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute rounded-sm ring-2 ring-bronze"
+                className="pointer-events-none absolute rounded-sm ring-2 ring-accent"
                 style={{ left: `${CROP.left}%`, top: `${CROP.top}%`, width: `${CROP.width}%`, height: `${CROP.height}%` }}
               />
             </div>

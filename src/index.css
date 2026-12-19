@@ -10,18 +10,19 @@
 }
 
 /*
-  Colour scheme, taken from the lead photo (graduation speech):
-  white page, warm near-black ink from the gown, bronze from its gold trim.
+  Colour scheme: "Nordic Minimal".
+  50% snow white (page), 30% mist grey (bands, lines, tags),
+  15% slate (secondary text), 5% deep teal (links, icons, highlights).
 */
 @theme {
   --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --color-ink: #1c1917;
-  --color-muted: #57534e;
-  --color-line: #e7e5e4;
-  --color-mist: #f3eee7;
-  --color-paper: #faf8f5;
-  --color-bronze: #7a4a22;
-  --color-bronze-deep: #5a3416;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-mist: #e2e8f0;
+  --color-paper: #f8fafc;
+  --color-accent: #0f766e;
+  --color-accent-deep: #115e59;
 }
 
 /*
@@ -63,15 +64,15 @@ p { text-wrap: pretty; }
 [id] { scroll-margin-top: 5rem; }
 
 @layer components {
-/* Links use the bronze from the photo. */
+/* Links use the accent from the photo. */
 .link {
-  color: var(--color-bronze);
+  color: var(--color-accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.21em;
   transition: color 150ms ease, text-decoration-thickness 150ms ease;
 }
-.link:hover { color: var(--color-bronze-deep); text-decoration-thickness: 2px; }
+.link:hover { color: var(--color-accent-deep); text-decoration-thickness: 2px; }
 
 :focus-visible {
   outline: 2px solid var(--color-ink);
@@ -95,7 +96,7 @@ p { text-wrap: pretty; }
   text-decoration: none;
   transition: background-color 200ms cubic-bezier(.23,1,.32,1), transform 200ms cubic-bezier(.23,1,.32,1);
 }
-.ts-button:hover { background: var(--color-bronze-deep); }
+.ts-button:hover { background: var(--color-accent-deep); }
 .ts-button:active { transform: scale(0.98); }
 .ts-button.quiet {
   background: transparent;
