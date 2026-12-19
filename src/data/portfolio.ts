@@ -20,7 +20,6 @@ export const photos = {
   sc900: img('sc900-classroom', 'Classroom set up for the Microsoft SC-900 Security, Compliance and Identity course', 1200, 1600),
   skyvisionStage: img('skyvision-stage', 'The SkyVision team presenting cloud classification results on stage', 800, 533),
   skyvisionGroup: img('skyvision-group', 'Participants of the TU Berlin Machine Learning Hackathon in front of the projection screens', 800, 533),
-  portrait: img('portrait', 'Portrait of Amaan Memon outdoors with snowy mountains behind him', 1200, 1600),
   portraitCircle: img('portrait-circle', 'Portrait of Amaan Memon outdoors with snowy mountains behind him', 640, 640),
   pitch: img('pitch-night-rides', 'Amaan on stage pitching Éjjeli Méh, a community-powered night ride idea, to an audience at the University of Debrecen', 1612, 1260),
   diploma: img('diploma', 'Amaan in a suit holding his diploma by a lake in Debrecen', 1200, 1600),
