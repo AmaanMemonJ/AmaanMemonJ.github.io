@@ -34,7 +34,11 @@ for (const tag of tags) {
   rmSync(src, { recursive: true, force: true })
   rmSync(out, { recursive: true, force: true })
   mkdirSync(src, { recursive: true })
-  sh(`git archive --format=tar ${tag} | tar -x -C "${src}"`)
+  // Export the tag's files with a throwaway index, so the real checkout and staging area are untouched.
+  const env = { ...process.env, GIT_INDEX_FILE: path.join(work, `index-${tag}`) }
+  execSync(`git read-tree ${tag}`, { cwd: root, env })
+  execSync(`git checkout-index -a -f --prefix="${src.replaceAll('\\', '/')}/"`, { cwd: root, env })
+  rmSync(env.GIT_INDEX_FILE, { force: true })
   symlinkSync(path.join(root, 'node_modules'), path.join(src, 'node_modules'), 'junction')
   sh(`node "${path.join(root, 'node_modules', 'vite', 'bin', 'vite.js')}" build --logLevel error --outDir "${out}" --emptyOutDir`, src)
 }
