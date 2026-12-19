@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { moreProjects } from '../data/portfolio'
+import { alsoOnGitHub, moreProjects } from '../data/portfolio'
 
 function initialId() {
   const fromUrl = new URLSearchParams(window.location.search).get('project')
@@ -66,6 +66,33 @@ export function Projects() {
           <h3 className="text-[clamp(1.375rem,2vw,1.875rem)] leading-tight">{project.name}</h3>
           <p className="mt-1 text-[0.9375rem] text-muted">{project.when}</p>
           <p className="mt-4 max-w-[56ch]">{project.text}</p>
+          {project.video && (
+            <figure className="mt-6">
+              <video
+                key={project.video.src}
+                className="aspect-video w-full rounded-md bg-ink"
+                src={project.video.src}
+                poster={project.video.poster.src}
+                width={project.video.poster.width}
+                height={project.video.poster.height}
+                controls
+                muted
+                playsInline
+                preload="none"
+                aria-label={project.video.poster.alt}
+              />
+              <figcaption className="mt-2 text-sm text-muted">{project.video.caption}</figcaption>
+            </figure>
+          )}
+          {project.facts && (
+            <ul className="mt-5 max-w-[56ch] border-t border-line" aria-label="Results">
+              {project.facts.map((f) => (
+                <li key={f} className="border-b border-line py-2.5 font-[520] tabular-nums">
+                  {f}
+                </li>
+              ))}
+            </ul>
+          )}
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] text-muted" aria-label="Tools and methods">
             {project.stack.map((s) => (
               <li key={s}>{s}</li>
@@ -78,6 +105,20 @@ export function Projects() {
           )}
         </div>
       </div>
+
+      <p className="mt-8 text-[0.9375rem] text-muted">
+        Also on GitHub:{' '}
+        {alsoOnGitHub.map((r, i) => (
+          <span key={r.href}>
+            {i > 0 && ', '}
+            <a className="link font-[560]" href={r.href} target="_blank" rel="noreferrer">
+              {r.name}
+            </a>{' '}
+            ({r.text})
+          </span>
+        ))}
+        .
+      </p>
     </section>
   )
 }

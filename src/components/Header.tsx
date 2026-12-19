@@ -4,7 +4,7 @@ import { profile } from '../data/portfolio'
 const LINKS = [
   { href: '#work', label: 'Work' },
   { href: '#scholarship', label: 'Journey' },
-  { href: '#experience', label: 'Experience' },
+  { href: '#experience', label: 'Education' },
   { href: '#skills', label: 'Skills' },
 ]
 

@@ -25,25 +25,44 @@ export const photos = {
   skyvisionStage: img('skyvision-stage', 'The SkyVision team presenting cloud classification results on stage', 800, 533),
   skyvisionGroup: img('skyvision-group', 'Participants of the TU Berlin Machine Learning Hackathon in front of the projection screens', 800, 533),
   debrecenTeam: img('debrecen-team', 'Amaan with three teammates holding a certificate at the University of Debrecen innovation centre', 1152, 1536),
+  headshot: img('headshot', 'Head-and-shoulders portrait of Amaan Memon', 640, 640),
+  graduationStage: img('graduation-stage', 'Amaan in academic gown and cap holding his diploma folder at the University of Debrecen graduation, with guests watching from the balcony', 1452, 1556),
+  mazePoster: img('maze-poster', 'Unity editor showing many maze copies where the agent trains in parallel', 1280, 720),
   trackify: img('trackify', 'Trackifly dashboard with tracked prices, upcoming trips and an AI insight about a flight price drop', 800, 376),
 }
 
 export const profile = {
   name: 'Amaan Memon',
-  role: 'Computer science master’s student at TU Berlin',
-  intro:
-    'I build machine learning models and web apps. In December 2026 my team won the TU Berlin ML Hackathon with SkyVision, a cloud classifier for sky-camera images.',
-  heroCaption: 'Student speech at the Faculty of Informatics graduation, University of Debrecen, 2026',
+  role: 'MSc Computer Science student at TU Berlin',
+  about: [
+    'I’m a computer science graduate and now an MSc Computer Science student at TU Berlin, with a strong interest in machine learning and artificial intelligence.',
+    'My BSc gave me a solid base in programming, algorithms and data structures, databases and mathematics, and I taught at the university along the way. At TU Berlin I want to understand how machine learning and AI work under the hood: the theory behind the models, how they’re implemented and how they’re applied to real-world problems.',
+  ],
+  now: [
+    'Studying machine learning and AI in my MSc at TU Berlin',
+    'Learning German, currently at A2',
+    'Fresh from winning the TU Berlin ML Hackathon with SkyVision',
+    'Looking for jobs and interesting projects in ML and AI',
+  ],
+  openTo: [
+    'Machine learning and AI roles',
+    'Research and applied AI projects',
+    'Working-student and internship positions',
+    'Collaborative academic and technology projects',
+  ],
+  techStack: 'Python, Java, JavaScript, C++, C, C#, SQL',
+  heroCaption:
+    'I had the privilege of speaking on behalf of the international graduates at the Faculty of Informatics graduation, University of Debrecen, June 2026.',
   location: 'Berlin',
   email: 'amaanmemon01@gmail.com',
   github: 'https://github.com/AmaanMemonJ',
   linkedin: 'https://www.linkedin.com/in/amaan-memon-023239b6/',
-  lookingFor: 'I’m looking for working-student, internship and student research roles in Berlin.',
+  lookingFor: 'I’m open to working-student and internship roles, research and applied AI projects, and collaborations in machine learning and AI.',
 }
 
 export const highlights = [
   { photo: photos.skyvisionStage, title: 'Winner, TU Berlin ML Hackathon', when: 'December 2026', href: '#skyvision' },
-  { photo: photos.graduation, title: 'B.Sc. Computer Science, Excellent (GPA 4.76/5.00)', when: 'University of Debrecen, 2026', href: '#experience' },
+  { photo: photos.graduationStage, title: 'BSc Computer Science, Excellent (4.76/5.00)', when: 'University of Debrecen, 2026', href: '#education' },
   { photo: photos.sc900, title: 'Microsoft SC-900 instructor', when: 'Spring 2025 and 2026', href: '#teaching' },
   { photo: photos.diploma, title: 'Stipendium Hungaricum scholar', when: '2022 – 2026', href: '#scholarship' },
 ]
@@ -67,7 +86,7 @@ export const skyvision = {
 export const trackify = {
   title: 'Trackifly',
   subtitle: 'AI-powered price monitoring, shopping and trip planner',
-  context: 'B.Sc. thesis, September 2025 – May 2026',
+  context: 'BSc thesis, September 2025 – May 2026',
   text: 'A web app that tracks prices across platforms through data pipelines and REST APIs and sends real-time discount alerts. A Gemini-based chatbot gives personalised shopping and travel recommendations.',
   detailCaption: 'The AI insight card: Gemini flags a price drop on a flight the user is watching.',
   stack: ['React', 'TypeScript', 'Vite', 'Supabase', 'Recharts', 'Gemini API'],
@@ -83,15 +102,28 @@ export type Project = {
   stack: string[]
   code?: string
   photo?: Photo
+  video?: { src: string; poster: Photo; caption: string }
+  facts?: string[]
 }
 
 export const moreProjects: Project[] = [
   {
     id: 'maze',
     name: 'Reinforcement learning maze solver',
-    when: 'April – May 2024',
-    text: 'A maze environment in Unity where an agent learns the way out through rewards and penalties. Exploration and exploitation strategies let it find the best path, avoid obstacles and reach the exit for the highest reward.',
-    stack: ['C#', 'Unity', 'Reinforcement learning'],
+    when: 'Late 2023',
+    text: 'An agent in Unity that learns its way out of a maze by trial and error. Each step costs a little, hitting a wall ends the episode with a penalty and reaching the exit earns a big reward, so the agent learns to take the shortest path. I trained it with PPO in Unity ML-Agents across many maze copies at once.',
+    facts: [
+      'Mean reward rose from about −450 to over +30',
+      'Average episode fell from 300+ steps to about 20',
+      '246,000 training steps, 2 × 256 policy network',
+    ],
+    video: {
+      src: '/video/maze-agent.mp4',
+      poster: photos.mazePoster,
+      caption: 'Training run: mazes in Unity, the trainer log and the TensorBoard curves.',
+    },
+    stack: ['C#', 'Unity ML-Agents', 'PPO', 'Python', 'TensorBoard'],
+    code: 'https://github.com/AmaanMemonJ/IntrotoRLMAZE',
   },
   {
     id: 'jira',
@@ -108,15 +140,30 @@ export const moreProjects: Project[] = [
     text: 'At a healthcare hackathon our team proposed and prototyped an app concept for early disease detection and quick hospital contact, to make preventive care easier to reach.',
     stack: ['Product design', 'Prototyping', 'Teamwork'],
   },
+  {
+    id: 'nationalize',
+    name: 'Nationalize API client',
+    when: 'February 2025',
+    text: 'A small Java command-line client for the nationalize.io REST API that predicts the likely nationality of a first name. Built with a declarative Feign HTTP client and Gson decoding, packaged with Maven.',
+    stack: ['Java', 'Feign', 'Gson', 'Maven', 'REST API'],
+    code: 'https://github.com/AmaanMemonJ/nationalize-p14',
+  },
 ]
+
+export const alsoOnGitHub = [{ name: 'LearningTrack', text: 'C++ practice exercises', href: 'https://github.com/AmaanMemonJ/LearningTrack' }]
 
 export const scholarship = {
   title: 'Stipendium Hungaricum',
   when: '2022 – 2026',
-  paragraphs: [
-    'In July 2022 I was awarded the Stipendium Hungaricum, a full scholarship from the Government of Hungary, under the education agreement between Hungary and Pakistan. It covered my tuition, housing, health insurance and a monthly stipend at the University of Debrecen until 2026.',
-    'It was a privilege to be offered this scholarship. It is how my journey in Europe began: it let me study computer science without financial worry, graduate with an Excellent classification and move on to my master’s at TU Berlin.',
+  lead: 'In 2022 the Government of Hungary awarded me the Stipendium Hungaricum, a full scholarship for my bachelor’s studies at the University of Debrecen. It covered tuition, housing, health insurance and a monthly stipend until 2026. Being chosen for it was a privilege, and it is where my journey in Europe began.',
+  journey: [
+    { when: '2022', title: 'Leaving Pakistan', text: 'For the first time I left my country and learned to live on my own abroad. Volunteering with AIESEC brought my first international friends and connections.' },
+    { when: '2022 – 2023', title: 'From business to code', text: 'I began in Business Administration and Management and learned how finance and economics work. My curiosity about how software is built made me switch to Computer Science.' },
+    { when: '2023 – 2025', title: 'A voice for students', text: 'As Vice President of Education at the International Student Union I was the bridge between students, the faculty and the university administration. I passed on student concerns and helped organise events.' },
+    { when: '2025 – 2026', title: 'Teaching at the university', text: 'I taught the university’s Microsoft SC-900 course twice, in 2025 and 2026, and helped develop its materials and lab exercises.' },
+    { when: '2026', title: 'Next stop, Berlin', text: 'I graduated with an Excellent classification, speaking A2 Hungarian, and moved to TU Berlin for my master’s.' },
   ],
+  closing: 'Four years in Hungary showed me first-hand how life and work in Europe run. They opened up the world for me, and today my horizons are wide open.',
 }
 
 export const teaching = {
@@ -142,17 +189,29 @@ export const teaching = {
   ],
 }
 
+export const bsc = {
+  title: 'BSc Computer Science',
+  org: 'University of Debrecen, Hungary',
+  when: 'Sept 2023 – June 2026',
+  grade: '4.76',
+  scale: '/ 5.00',
+  classification: 'Excellent',
+  gradeNote: 'Final weighted average on the Hungarian five-point scale, where 5 is the top grade. Graduated with an Excellent classification on 11 June 2026.',
+  points: [
+    'Foundations in programming, algorithms and data structures, databases and mathematics',
+    'Thesis: Trackifly, an AI-powered price monitoring, shopping and trip planner',
+    'Spoke on behalf of the international graduates at the Faculty of Informatics ceremony',
+    'Fully funded by the Stipendium Hungaricum scholarship',
+  ],
+  photo: photos.graduationStage,
+  caption: 'At the Faculty of Informatics diploma ceremony, June 2026.',
+}
+
 export type TimelineItem = { title: string; org: string; when: string; note?: string }
 
 export const education: TimelineItem[] = [
-  { title: 'M.Sc. Computer Science', org: 'Technische Universität Berlin', when: 'Oct 2026 – present' },
-  {
-    title: 'B.Sc. Computer Science',
-    org: 'University of Debrecen, Hungary',
-    when: 'Sept 2023 – June 2026',
-    note: 'GPA 4.76/5.00, Excellent. Student speaker at the Faculty of Informatics graduation.',
-  },
-  { title: 'B.Sc. studies in Business Administration and Management', org: 'University of Debrecen, Hungary', when: 'Aug 2022 – June 2023' },
+  { title: 'MSc Computer Science', org: 'Technische Universität Berlin', when: 'Oct 2026 – present', note: 'Focus on machine learning and artificial intelligence.' },
+  { title: 'BSc studies in Business Administration and Management', org: 'University of Debrecen, Hungary', when: 'Aug 2022 – June 2023' },
 ]
 
 export const experience: TimelineItem[] = [
@@ -173,10 +232,10 @@ export const experience: TimelineItem[] = [
 ]
 
 export const skills = [
-  { area: 'Machine learning & AI', items: 'TensorFlow, computer vision (CLIP, DINOv2, ConvNeXt), transfer learning, model ensembling, reinforcement learning, LLM integration (Gemini)', usedIn: 'SkyVision, Trackify, maze solver' },
+  { area: 'Machine learning & AI', items: 'TensorFlow, computer vision (CLIP, DINOv2, ConvNeXt), transfer learning, model ensembling, reinforcement learning, LLM integration (Gemini)', usedIn: 'SkyVision, Trackifly, maze solver' },
   { area: 'Programming', items: 'Python, Java, JavaScript, SQL, C, C++, C#, Racket, MATLAB', usedIn: 'Coursework and every project here' },
   { area: 'Data', items: 'NumPy, Matplotlib, data analysis, statistical analysis, data visualisation', usedIn: 'SkyVision exploratory analysis' },
-  { area: 'Software engineering', items: 'Git and GitHub, REST APIs, data pipelines, Docker, Linux, web development', usedIn: 'Trackify' },
+  { area: 'Software engineering', items: 'Git and GitHub, REST APIs, data pipelines, Docker, Linux, web development', usedIn: 'Trackifly, Nationalize API client' },
   { area: 'Project tools', items: 'Jira Cloud, Confluence, Jira REST API, reporting and automation', usedIn: 'Jira worklog automation' },
   { area: 'Security', items: 'Microsoft security, compliance and identity. IT Specialist: Network Security certification (Certiport, 2025)', usedIn: 'SC-900 teaching' },
 ]
