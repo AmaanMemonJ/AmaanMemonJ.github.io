@@ -25,7 +25,10 @@ export const photos = {
   diploma: img('diploma', 'Amaan in a suit holding his diploma by a lake in Debrecen', 1200, 1600),
   graduationStage: img('graduation-stage', 'Amaan in academic gown and cap holding his diploma folder at the University of Debrecen graduation, with guests watching from the balcony', 1452, 1556),
   mazePoster: img('maze-poster', 'Unity editor showing many maze copies where the agent trains in parallel', 1280, 720),
-  trackify: img('trackify', 'Trackifly dashboard with tracked prices, upcoming trips and an AI insight about a flight price drop', 800, 376),
+  trackiflyDashboard: img('trackifly-dashboard', 'Trackifly dashboard: savings, price drops, planned trips and an AI insight about a cheaper flight to Tokyo', 1600, 729),
+  trackiflyTracker: img('trackifly-tracker', 'Trackifly price tracker: a Nintendo Switch 2 with its price history and an AI analysis of the price', 1580, 750),
+  trackiflyTrips: img('trackifly-trips', 'Trackifly trip planner with two planned trips, Kyoto and the Iceland Ring Road, with budgets and travellers', 1171, 687),
+  trackiflyCoupons: img('trackifly-coupons', 'Trackifly smart coupon finder showing four promo codes found for a store', 1504, 770),
 }
 
 export const profile = {
@@ -78,7 +81,12 @@ export const trackify = {
   subtitle: 'AI-powered price monitoring, shopping and trip planner',
   context: 'BSc thesis, September 2025 – May 2026',
   text: 'A web app that tracks prices across platforms through data pipelines and REST APIs and sends real-time discount alerts. A Gemini-based chatbot gives personalised shopping and travel recommendations.',
-  detailCaption: 'The AI insight card: Gemini flags a price drop on a flight the user is watching.',
+  screens: [
+    { label: 'Dashboard', photo: photos.trackiflyDashboard, caption: 'The dashboard. Gemini flags a price drop on a flight the user is watching.' },
+    { label: 'Price tracker', photo: photos.trackiflyTracker, caption: 'Each tracked item gets a price history and an AI analysis of whether now is a good time to buy.' },
+    { label: 'Trip planner', photo: photos.trackiflyTrips, caption: 'The trip planner keeps budgets, dates and travellers for each trip in one place.' },
+    { label: 'Coupons', photo: photos.trackiflyCoupons, caption: 'Paste a store link and the AI searches the web for active discount codes.' },
+  ],
   stack: ['React', 'TypeScript', 'Vite', 'Supabase', 'Recharts', 'Gemini API'],
   live: 'https://trackifly.netlify.app/',
   code: 'https://github.com/AmaanMemonJ/Trackify',
@@ -131,14 +139,6 @@ export const moreProjects: Project[] = [
     when: 'Healthcare innovation',
     text: 'At a healthcare hackathon our team proposed and prototyped an app concept for early disease detection and quick hospital contact, to make preventive care easier to reach.',
     stack: ['Product design', 'Prototyping', 'Teamwork'],
-  },
-  {
-    id: 'nationalize',
-    name: 'Nationalize API client',
-    when: 'February 2025',
-    text: 'A small Java command-line client for the nationalize.io REST API that predicts the likely nationality of a first name. Built with a declarative Feign HTTP client and Gson decoding, packaged with Maven.',
-    stack: ['Java', 'Feign', 'Gson', 'Maven', 'REST API'],
-    code: 'https://github.com/AmaanMemonJ/nationalize-p14',
   },
 ]
 
@@ -231,7 +231,7 @@ export const skills = [
   },
   { icon: 'code', area: 'Programming', items: ['Python', 'Java', 'JavaScript', 'SQL', 'C', 'C++', 'C#', 'Racket', 'MATLAB'], usedIn: 'Coursework and every project here' },
   { icon: 'data', area: 'Data', items: ['NumPy', 'Matplotlib', 'Data analysis', 'Statistics', 'Data visualisation'], usedIn: 'SkyVision exploratory analysis' },
-  { icon: 'eng', area: 'Software engineering', items: ['Git & GitHub', 'REST APIs', 'Data pipelines', 'Docker', 'Linux', 'Web development'], usedIn: 'Trackifly, Nationalize API client' },
+  { icon: 'eng', area: 'Software engineering', items: ['Git & GitHub', 'REST APIs', 'Data pipelines', 'Docker', 'Linux', 'Web development'], usedIn: 'Trackifly (BSc thesis)' },
   { icon: 'tools', area: 'Project tools', items: ['Jira Cloud', 'Confluence', 'Jira REST API', 'Reporting & automation'], usedIn: 'Jira worklog automation' },
   {
     icon: 'security',

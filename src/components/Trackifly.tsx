@@ -1,16 +1,24 @@
-import { photos, trackify } from '../data/portfolio'
-import { Img } from './Img'
+import { useState, type KeyboardEvent } from 'react'
+import { trackify } from '../data/portfolio'
 
-// Position of the AI insight card inside the screenshot, in percent.
-const CROP = { left: 60.75, top: 52, width: 33.75, height: 32.5 }
-
-/** Project two, seen closer: the whole screen, then one detail enlarged under it. */
+/** Project two: the text beside a small screen viewer with one tab per part of the app. */
 export function Trackifly() {
-  const ratio = (photos.trackify.width * CROP.width) / (photos.trackify.height * CROP.height)
+  const [active, setActive] = useState(0)
+  const screens = trackify.screens
+
+  // Arrow keys move between tabs, as in a standard tab list.
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    if (!step) return
+    e.preventDefault()
+    const next = (active + step + screens.length) % screens.length
+    setActive(next)
+    document.getElementById(`trackifly-tab-${next}`)?.focus()
+  }
 
   return (
     <section id="trackifly" aria-labelledby="trackifly-title" className="px-(--gutter) pt-[clamp(4rem,9vw,9rem)]">
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-[clamp(1.5rem,3vw,4rem)] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-[clamp(1.5rem,3vw,4rem)] lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
         <div>
           <h2 id="trackifly-title" className="text-[clamp(2rem,4.2vw,4rem)] leading-[1.02]">
             {trackify.title}
@@ -28,40 +36,52 @@ export function Trackifly() {
             </a>
           </div>
         </div>
-        <div className="grid content-start gap-6 lg:order-first">
-          <figure className="max-w-[800px]">
-            <div className="relative">
-              <Img photo={photos.trackify} sizes="(min-width: 1024px) 50vw, 100vw" className="block w-full rounded-md shadow-[0_0_0_1px_var(--color-line)]" />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute rounded-sm ring-2 ring-bronze"
-                style={{ left: `${CROP.left}%`, top: `${CROP.top}%`, width: `${CROP.width}%`, height: `${CROP.height}%` }}
-              />
-            </div>
-            <figcaption className="mt-2 text-sm text-muted">The Trackifly dashboard. The outlined card is enlarged below.</figcaption>
-          </figure>
 
-          <figure className="w-full max-w-[26rem] justify-self-end">
-            <div className="relative overflow-hidden rounded-md shadow-[0_0_0_1px_var(--color-line)]" style={{ aspectRatio: ratio }}>
+        <figure className="m-0 min-w-0 lg:order-first">
+          <div role="tablist" aria-label="Trackifly screens" onKeyDown={onKey} className="flex flex-wrap gap-1.5">
+            {screens.map((s, i) => (
+              <button
+                key={s.label}
+                id={`trackifly-tab-${i}`}
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                aria-controls="trackifly-panel"
+                tabIndex={i === active ? 0 : -1}
+                onClick={() => setActive(i)}
+                className={`min-h-10 rounded-md px-3.5 text-[0.9375rem] font-[560] transition-colors duration-150 ${
+                  i === active ? 'bg-ink text-white' : 'text-muted shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink hover:shadow-[inset_0_0_0_1px_var(--color-ink)]'
+                }`}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            id="trackifly-panel"
+            role="tabpanel"
+            aria-labelledby={`trackifly-tab-${active}`}
+            className="relative mt-3 aspect-[2/1] overflow-hidden rounded-lg bg-[#060a17] shadow-[0_0_0_1px_var(--color-line),0_18px_40px_-22px_rgb(28_25_23/0.45)]"
+          >
+            {screens.map((s, i) => (
               <img
-                src={photos.trackify.src}
-                alt="Close-up: AI insight card saying flight prices to Tokyo dropped 15% this week, $250 below the target price"
-                width={photos.trackify.width}
-                height={photos.trackify.height}
+                key={s.label}
+                src={s.photo.src}
+                alt={i === active ? s.photo.alt : ''}
+                aria-hidden={i !== active}
+                width={s.photo.width}
+                height={s.photo.height}
                 loading="lazy"
                 decoding="async"
-                className="absolute max-w-none"
-                style={{
-                  width: `${100 / (CROP.width / 100)}%`,
-                  left: `${-(CROP.left / CROP.width) * 100}%`,
-                  top: `${-(CROP.top / CROP.height) * 100}%`,
-                }}
+                className={`absolute inset-0 size-full object-contain transition-opacity duration-300 ${i === active ? 'opacity-100' : 'opacity-0'}`}
               />
-            </div>
-            <figcaption className="mt-2 text-sm text-muted">{trackify.detailCaption}</figcaption>
-          </figure>
-        </div>
-
+            ))}
+          </div>
+          <figcaption className="mt-2 min-h-[2.6em] text-sm text-muted" aria-live="polite">
+            {screens[active].caption}
+          </figcaption>
+        </figure>
       </div>
     </section>
   )
