@@ -1,63 +1,71 @@
-import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { profile } from '../data/portfolio'
 
-const NAV = [
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
+const LINKS = [
+  { href: '#work', label: 'Work' },
+  { href: '#scholarship', label: 'Journey' },
   { href: '#experience', label: 'Experience' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#skills', label: 'Skills' },
 ]
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10)
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all ${
-        scrolled || open ? 'border-b border-slate-200 bg-white/85 backdrop-blur-md' : 'bg-transparent'
-      }`}
+      className={`sticky top-0 z-40 bg-white/90 backdrop-blur-md transition-[box-shadow] duration-200 ${scrolled || open ? 'shadow-[0_1px_0_var(--color-line)]' : ''}`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="#about" className="font-mono text-lg font-semibold text-navy">
-          {profile.initials}.dev<span className="animate-pulse text-accent">_</span>
+      <nav aria-label="Main" className="mx-auto flex min-h-16 flex-wrap items-center gap-x-4 px-[clamp(1.25rem,3.8vw,6rem)]">
+        <a href="#top" rel="home" className="mr-auto whitespace-nowrap text-[1.25rem] font-[680] tracking-[-0.02em] text-ink md:text-[1.375rem]">
+          {profile.name}
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="text-sm font-medium text-slate-600 transition hover:text-navy">
-              {n.label}
+        <div className="hidden items-center gap-7 md:mr-1 md:flex">
+          {LINKS.map((l) => (
+            <a key={l.href} href={l.href} className="text-[1.0625rem] font-[470] text-muted underline-offset-[.21em] transition-colors hover:text-ink hover:underline">
+              {l.label}
             </a>
           ))}
-          {profile.links.cv && (
-            <a href={profile.links.cv} target="_blank" rel="noreferrer" className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent">
-              View CV
-            </a>
-          )}
-        </nav>
+        </div>
 
-        <button className="text-navy md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu">
-          {open ? <X size={24} /> : <Menu size={24} />}
+        <a href="#contact" className="ts-button hidden !min-h-0 !py-2 text-base md:inline-flex">
+          Contact
+        </a>
+
+        <button
+          type="button"
+          className="-mr-2 inline-flex min-h-11 items-center px-2 font-[590] md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? 'Close' : 'Menu'}
         </button>
-      </div>
+      </nav>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t border-slate-200 px-6 py-4 md:hidden">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="py-2 font-medium text-slate-700">
-              {n.label}
+        <div id="mobile-menu" className="border-t border-line px-[clamp(1.25rem,3.8vw,6rem)] pb-4 md:hidden">
+          {[...LINKS, { href: '#contact', label: 'Contact' }].map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center text-lg font-[470]">
+              {l.label}
             </a>
           ))}
-        </nav>
+        </div>
       )}
     </header>
   )

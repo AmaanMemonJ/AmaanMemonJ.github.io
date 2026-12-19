@@ -1,17 +1,133 @@
 @import 'tailwindcss';
 
+/* Instrument Sans, self-hosted (SIL Open Font License, see /fonts/OFL.txt). */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/InstrumentSans.woff2') format('woff2');
+}
+
+/*
+  Colour scheme, taken from the lead photo (graduation speech):
+  white page, warm near-black ink from the gown, bronze from its gold trim.
+*/
 @theme {
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
-  --color-navy: #182b49;
-  --color-accent: #2563eb;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-line: #e7e5e4;
+  --color-mist: #f6f4f1;
+  --color-bronze: #7a4a22;
+  --color-bronze-deep: #5a3416;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
 body {
-  @apply bg-white font-sans text-slate-800 antialiased;
+  @apply bg-white font-sans text-ink antialiased;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  touch-action: manipulation;
+  overflow-wrap: break-word;
 }
+
+h1, h2, h3 {
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+[id] { scroll-margin-top: 5rem; }
+
+@layer components {
+/* Links use the bronze from the photo. */
+.link {
+  color: var(--color-bronze);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.21em;
+  transition: color 150ms ease, text-decoration-thickness 150ms ease;
+}
+.link:hover { color: var(--color-bronze-deep); text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Solid action button (adapted from the Taste Skill .ts-button). */
+.ts-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-block-size: 3.125em;
+  padding: 0.78em 1.42em;
+  border-radius: 0.48em;
+  background: var(--color-ink);
+  color: #fff;
+  font-weight: 590;
+  line-height: 1.28;
+  text-decoration: none;
+  transition: background-color 200ms cubic-bezier(.23,1,.32,1), transform 200ms cubic-bezier(.23,1,.32,1);
+}
+.ts-button:hover { background: var(--color-bronze-deep); }
+.ts-button:active { transform: scale(0.98); }
+.ts-button.quiet {
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.ts-button.quiet:hover { box-shadow: inset 0 0 0 1px var(--color-ink); background: transparent; }
+}
+
+/* ── Opening: "cinema" layout from the Taste Skill kit ── */
+.ts-cinema {
+  --space: clamp(1.25rem, 3.8vw, 6rem);
+  display: grid;
+  gap: clamp(0.85rem, 1.65vw, 2rem) clamp(1.5rem, 3vw, 3rem);
+  padding: 0 var(--space) clamp(2.5rem, 5vw, 5rem);
+  grid-template-columns: 5fr 3fr 2fr;
+  grid-template-areas:
+    'work work work'
+    'title context action';
+  align-items: end;
+}
+.ts-cinema > .work { grid-area: work; margin: 0; }
+.ts-cinema > .title { grid-area: title; }
+.ts-cinema > .context { grid-area: context; }
+.ts-cinema > .action { grid-area: action; justify-self: end; }
+@media (max-width: 760px) {
+  .ts-cinema {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'work' 'title' 'context' 'action';
+    align-items: start;
+  }
+  .ts-cinema > .work { margin-inline: calc(-1 * var(--space)); }
+  .ts-cinema > .action { justify-self: start; }
+}
+
+/* Edge-to-edge photo strip: scrolls sideways on narrow screens. */
+.strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(16rem, 1fr);
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.strip > figure { scroll-snap-align: start; }

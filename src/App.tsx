@@ -1,9 +1,14 @@
 import { Contact } from './components/Contact'
 import { Experience } from './components/Experience'
 import { Header } from './components/Header'
-import { Hero } from './components/Hero'
+import { Highlights } from './components/Highlights'
+import { Opening } from './components/Opening'
 import { Projects } from './components/Projects'
+import { Scholarship } from './components/Scholarship'
 import { Skills } from './components/Skills'
+import { SkyVision } from './components/SkyVision'
+import { Teaching } from './components/Teaching'
+import { Trackifly } from './components/Trackifly'
 import { profile } from './data/portfolio'
 
 const YEAR = new Date().getFullYear()
@@ -11,20 +16,30 @@ const YEAR = new Date().getFullYear()
 export default function App() {
   return (
     <>
+      <a href="#main" className="sr-only z-50 rounded bg-ink px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+        Skip to Content
+      </a>
       <Header />
-      <main>
-        <Hero />
-        <Skills />
-        <Projects />
+      <main id="main">
+        <Opening />
+        <Highlights />
+        <div id="work">
+          <SkyVision />
+          <Trackifly />
+          <Projects />
+        </div>
+        <Scholarship />
+        <Teaching />
         <Experience />
+        <Skills />
         <Contact />
       </main>
-      <footer className="bg-navy py-10 text-sm text-slate-300">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 sm:flex-row">
+      <footer className="border-t border-line px-[clamp(1.25rem,3.8vw,6rem)] py-8 text-[0.9375rem] text-muted">
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-2">
           <p>
-            <span className="font-mono font-semibold text-white">{profile.initials}.dev</span> · © {YEAR} {profile.name}
+            © {YEAR} {profile.name}
           </p>
-          <p className="font-mono text-xs text-slate-400">React · TypeScript · Tailwind</p>
+          <p>SkyVision photos from the TU Berlin ML Hackathon. Typeface: Instrument Sans (OFL).</p>
         </div>
       </footer>
     </>

@@ -1,32 +1,36 @@
-import { Briefcase, GraduationCap } from 'lucide-react'
-import { timeline } from '../data/portfolio'
-import { Section } from './Section'
+import { education, experience, type TimelineItem } from '../data/portfolio'
 
+function Column({ title, items }: { title: string; items: TimelineItem[] }) {
+  return (
+    <div>
+      <h3 className="text-[clamp(1.25rem,1.6vw,1.5rem)]">{title}</h3>
+      <ol className="mt-4 border-t border-line">
+        {items.map((it) => (
+          <li key={it.title + it.when} className="border-b border-line py-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <p className="font-[590]">{it.title}</p>
+              <p className="text-[0.9375rem] text-muted tabular-nums">{it.when}</p>
+            </div>
+            <p className="text-muted">{it.org}</p>
+            {it.note && <p className="mt-1 text-[0.9375rem]">{it.note}</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+/** Names kept close to facts, in a reading column. */
 export function Experience() {
   return (
-    <Section id="experience" eyebrow="Track record" title="Experience & Education" tinted>
-      <ol className="relative space-y-8 border-l-2 border-slate-200 pl-8">
-        {timeline.map((item) => {
-          const Icon = item.kind === 'work' ? Briefcase : GraduationCap
-          return (
-            <li key={item.title + item.org} className="relative">
-              <span className="absolute -left-[49px] flex size-8 items-center justify-center rounded-full border-2 border-slate-200 bg-white text-accent">
-                <Icon size={15} />
-              </span>
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-lg font-bold text-navy">{item.title}</h3>
-                  <span className="font-mono text-xs text-slate-500">{item.period}</span>
-                </div>
-                <p className="mt-1 font-medium text-accent">{item.org}</p>
-                <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-600">
-                  {item.points.map((pt) => <li key={pt}>{pt}</li>)}
-                </ul>
-              </div>
-            </li>
-          )
-        })}
-      </ol>
-    </Section>
+    <section id="experience" aria-labelledby="experience-title" className="px-[clamp(1.25rem,3.8vw,6rem)] pt-[clamp(4rem,9vw,9rem)]">
+      <h2 id="experience-title" className="text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.05]">
+        Education &amp; Experience
+      </h2>
+      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2 lg:gap-[clamp(2rem,5vw,6rem)]">
+        <Column title="Education" items={education} />
+        <Column title="Experience" items={experience} />
+      </div>
+    </section>
   )
 }

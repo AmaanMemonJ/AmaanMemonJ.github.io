@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Claude skills (installed copies, not part of the site)
+.claude/
+
+# Taste Skill scratch output
+.taste-skill/
