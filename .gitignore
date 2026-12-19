@@ -28,3 +28,6 @@ dist-ssr
 
 # Taste Skill scratch output
 .taste-skill/
+
+# Local version comparer output (npm run versions)
+.versions/

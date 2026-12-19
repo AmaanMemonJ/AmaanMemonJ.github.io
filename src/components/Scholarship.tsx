@@ -7,8 +7,8 @@ export function Scholarship() {
     <section id="scholarship" aria-labelledby="scholarship-title" className="mt-[clamp(4rem,9vw,9rem)] bg-mist">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-[clamp(1.5rem,4vw,5rem)] px-[clamp(1.25rem,3.8vw,6rem)] py-[clamp(3rem,7vw,7rem)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <figure className="mx-auto w-full max-w-[30rem] self-start md:sticky md:top-24">
-          <Img photo={photos.graduation} sizes="(min-width: 768px) 40vw, 100vw" className="aspect-[4/5] w-full rounded-md object-cover object-[50%_35%]" />
-          <figcaption className="mt-2 text-sm text-muted">Graduation day in front of the University of Debrecen main building, June 2026.</figcaption>
+          <Img photo={photos.diploma} sizes="(min-width: 768px) 40vw, 100vw" className="aspect-[4/5] w-full rounded-md object-cover object-[50%_65%]" />
+          <figcaption className="mt-2 text-sm text-muted">Holding my degree in Debrecen, June 2026.</figcaption>
         </figure>
 
         <div>

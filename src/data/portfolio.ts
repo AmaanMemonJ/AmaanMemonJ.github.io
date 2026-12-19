@@ -16,13 +16,13 @@ const img = (name: string, alt: string, width: number, height: number): Photo =>
 
 export const photos = {
   speech: img('speech', 'Amaan Memon at the lectern giving the student speech at the graduation ceremony', 1600, 1064),
-  graduation: img('graduation', 'Amaan in graduation gown and cap, holding flowers in front of the University of Debrecen main building', 1200, 1600),
   presenting: img('presenting', 'Amaan presenting in front of a slide that says any questions', 1280, 960),
   sc900: img('sc900-classroom', 'Classroom set up for the Microsoft SC-900 Security, Compliance and Identity course', 1200, 1600),
   skyvisionStage: img('skyvision-stage', 'The SkyVision team presenting cloud classification results on stage', 800, 533),
   skyvisionGroup: img('skyvision-group', 'Participants of the TU Berlin Machine Learning Hackathon in front of the projection screens', 800, 533),
   portraitCircle: img('portrait-circle', 'Portrait of Amaan Memon outdoors with snowy mountains behind him', 640, 640),
   pitch: img('pitch-night-rides', 'Amaan on stage pitching Éjjeli Méh, a community-powered night ride idea, to an audience at the University of Debrecen', 1612, 1260),
+  diploma: img('diploma', 'Amaan in a suit holding his diploma by a lake in Debrecen', 1200, 1600),
   graduationStage: img('graduation-stage', 'Amaan in academic gown and cap holding his diploma folder at the University of Debrecen graduation, with guests watching from the balcony', 1452, 1556),
   mazePoster: img('maze-poster', 'Unity editor showing many maze copies where the agent trains in parallel', 1280, 720),
   trackify: img('trackify', 'Trackifly dashboard with tracked prices, upcoming trips and an AI insight about a flight price drop', 800, 376),
