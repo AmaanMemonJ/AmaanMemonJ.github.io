@@ -1,7 +1,8 @@
 import type { LucideIcon } from 'lucide-react'
-import { ArrowDown, BrainCircuit, Briefcase, CodeXml, Compass, FlaskConical, GraduationCap, Languages, Mail, Search, Sparkles, Trophy, Users } from 'lucide-react'
+import { ArrowDown, BrainCircuit, Briefcase, CodeXml, Compass, FlaskConical, GraduationCap, Languages, Search, Sparkles, Trophy, Users } from 'lucide-react'
 import { photos, profile } from '../data/portfolio'
 import { Github, Linkedin } from './BrandIcons'
+import { EmailButton } from './EmailButton'
 import { Img } from './Img'
 
 const ICONS: Record<string, LucideIcon> = {
@@ -67,9 +68,7 @@ export function Opening() {
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a className="ts-button" href={`mailto:${profile.email}`}>
-              <Mail size={18} /> Email Me
-            </a>
+            <EmailButton />
             <a className="ts-button quiet" href={profile.linkedin} target="_blank" rel="noreferrer">
               <Linkedin size={18} /> LinkedIn
             </a>

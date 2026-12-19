@@ -54,7 +54,7 @@ export const profile = {
   heroCaption:
     'I had the privilege of speaking on behalf of the international graduates at the Faculty of Informatics graduation, University of Debrecen, June 2026.',
   location: 'Berlin',
-  email: 'amaanmemon01@gmail.com',
+  email: 'a.amaan@campus.tu-berlin.de',
   github: 'https://github.com/AmaanMemonJ',
   linkedin: 'https://www.linkedin.com/in/amaan-memon-023239b6/',
   lookingFor: 'I’m open to working-student and internship roles, research and applied AI projects, and collaborations in machine learning and AI.',

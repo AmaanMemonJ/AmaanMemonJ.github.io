@@ -1,6 +1,6 @@
-import { Mail } from 'lucide-react'
 import { profile } from '../data/portfolio'
 import { Github, Linkedin } from './BrandIcons'
+import { EmailButton } from './EmailButton'
 
 /** The enquiry: what I'm looking for, then the ways to reach me. */
 export function Contact() {
@@ -16,9 +16,7 @@ export function Contact() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a className="ts-button" href={`mailto:${profile.email}`}>
-              <Mail size={18} /> Email Me
-            </a>
+            <EmailButton />
             <a className="ts-button quiet" href={profile.linkedin} target="_blank" rel="noreferrer">
               <Linkedin size={18} /> LinkedIn
             </a>
