@@ -5,7 +5,7 @@ import { Img } from './Img'
 export function Teaching() {
   return (
     <section id="teaching" aria-labelledby="teaching-title" className="pt-[clamp(4rem,9vw,9rem)]">
-      <div className="px-[clamp(1.25rem,3.8vw,6rem)]">
+      <div className="px-(--gutter)">
         <h2 id="teaching-title" className="text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.05]">
           Teaching &amp; Leadership
         </h2>
@@ -22,7 +22,7 @@ export function Teaching() {
         ))}
       </div>
 
-      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 px-[clamp(1.25rem,3.8vw,6rem)] md:grid-cols-2">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 px-(--gutter) md:grid-cols-2">
         {teaching.roles.map((r) => (
           <article key={r.title} className="max-w-[52ch]">
             <h3 className="text-[clamp(1.25rem,1.6vw,1.5rem)] leading-snug">{r.title}</h3>

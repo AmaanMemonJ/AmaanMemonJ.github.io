@@ -18,10 +18,22 @@
   --color-ink: #1c1917;
   --color-muted: #57534e;
   --color-line: #e7e5e4;
-  --color-mist: #f6f4f1;
+  --color-mist: #f3eee7;
+  --color-paper: #faf8f5;
   --color-bronze: #7a4a22;
   --color-bronze-deep: #5a3416;
 }
+
+/*
+  Page gutter: grows with the screen, then stops the content at 96rem
+  and centres it, so wide monitors don't leave one side empty.
+*/
+:root {
+  --gutter: max(clamp(1.25rem, 3.8vw, 6rem), calc((100vw - 96rem) / 2));
+}
+/* Big monitors: scale all type and spacing up a little. */
+@media (min-width: 1800px) { html { font-size: 106.25%; } }
+@media (min-width: 2300px) { html { font-size: 112.5%; } }
 
 html {
   scroll-behavior: smooth;
@@ -34,7 +46,7 @@ html {
 }
 
 body {
-  @apply bg-white font-sans text-ink antialiased;
+  @apply bg-paper font-sans text-ink antialiased;
   font-size: 1.0625rem;
   line-height: 1.55;
   touch-action: manipulation;
@@ -95,7 +107,7 @@ p { text-wrap: pretty; }
 
 /* ── Opening: "cinema" layout from the Taste Skill kit ── */
 .ts-cinema {
-  --space: clamp(1.25rem, 3.8vw, 6rem);
+  --space: var(--gutter);
   display: grid;
   gap: clamp(0.85rem, 1.65vw, 2rem) clamp(1.5rem, 3vw, 3rem);
   padding: 0 var(--space) clamp(2.5rem, 5vw, 5rem);

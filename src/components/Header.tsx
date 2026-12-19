@@ -28,9 +28,9 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-white/90 backdrop-blur-md transition-[box-shadow] duration-200 ${scrolled || open ? 'shadow-[0_1px_0_var(--color-line)]' : ''}`}
+      className={`sticky top-0 z-40 bg-paper/90 backdrop-blur-md transition-[box-shadow] duration-200 ${scrolled || open ? 'shadow-[0_1px_0_var(--color-line)]' : ''}`}
     >
-      <nav aria-label="Main" className="mx-auto flex min-h-16 flex-wrap items-center gap-x-4 px-[clamp(1.25rem,3.8vw,6rem)]">
+      <nav aria-label="Main" className="mx-auto flex min-h-16 flex-wrap items-center gap-x-4 px-(--gutter)">
         <a href="#top" rel="home" className="mr-auto whitespace-nowrap text-[1.25rem] font-[680] tracking-[-0.02em] text-ink md:text-[1.375rem]">
           {profile.name}
         </a>
@@ -59,7 +59,7 @@ export function Header() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-line px-[clamp(1.25rem,3.8vw,6rem)] pb-4 md:hidden">
+        <div id="mobile-menu" className="border-t border-line px-(--gutter) pb-4 md:hidden">
           {[...LINKS, { href: '#contact', label: 'Contact' }].map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center text-lg font-[470]">
               {l.label}

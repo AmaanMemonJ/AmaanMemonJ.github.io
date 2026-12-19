@@ -4,7 +4,7 @@ import { Img } from './Img'
 /** Project one: the full run in reading order, each step named, with credits. */
 export function SkyVision() {
   return (
-    <section id="skyvision" aria-labelledby="skyvision-title" className="px-[clamp(1.25rem,3.8vw,6rem)] pt-[clamp(4rem,9vw,9rem)]">
+    <section id="skyvision" aria-labelledby="skyvision-title" className="px-(--gutter) pt-[clamp(4rem,9vw,9rem)]">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-[clamp(1.5rem,3vw,4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div>
           <h2 id="skyvision-title" className="text-[clamp(2rem,4.2vw,4rem)] leading-[1.02]">

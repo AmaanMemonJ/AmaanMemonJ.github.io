@@ -29,7 +29,7 @@ export function Projects() {
   }
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="px-[clamp(1.25rem,3.8vw,6rem)] pt-[clamp(4rem,9vw,9rem)]">
+    <section id="projects" aria-labelledby="projects-title" className="px-(--gutter) pt-[clamp(4rem,9vw,9rem)]">
       <h2 id="projects-title" className="text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.05]">
         More Projects
       </h2>

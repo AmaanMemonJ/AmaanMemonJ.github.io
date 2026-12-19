@@ -24,7 +24,7 @@ function Column({ title, items }: { title: string; items: TimelineItem[] }) {
 /** The degree first, with its grade and picture; the rest as reading columns. */
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="px-[clamp(1.25rem,3.8vw,6rem)] pt-[clamp(4rem,9vw,9rem)]">
+    <section id="experience" aria-labelledby="experience-title" className="px-(--gutter) pt-[clamp(4rem,9vw,9rem)]">
       <h2 id="experience-title" className="text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.05]">
         Education &amp; Experience
       </h2>

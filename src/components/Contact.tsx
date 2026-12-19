@@ -4,7 +4,7 @@ import { Github, Linkedin } from './BrandIcons'
 /** The enquiry: what I'm looking for, then the ways to reach me. */
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="px-[clamp(1.25rem,3.8vw,6rem)] pt-[clamp(5rem,11vw,12rem)] pb-[clamp(4rem,8vw,8rem)]">
+    <section id="contact" aria-labelledby="contact-title" className="px-(--gutter) pt-[clamp(5rem,11vw,12rem)] pb-[clamp(4rem,8vw,8rem)]">
       <div className="max-w-[48rem]">
         <div>
           <h2 id="contact-title" className="text-[clamp(2.25rem,5vw,5rem)] leading-none">

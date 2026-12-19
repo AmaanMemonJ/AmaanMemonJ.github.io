@@ -3,7 +3,7 @@ import { languages, skills } from '../data/portfolio'
 /** Each skill area paired with a place it was used. */
 export function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="px-[clamp(1.25rem,3.8vw,6rem)] pt-[clamp(4rem,9vw,9rem)]">
+    <section id="skills" aria-labelledby="skills-title" className="px-(--gutter) pt-[clamp(4rem,9vw,9rem)]">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-[clamp(1.5rem,4vw,5rem)] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <div>
           <h2 id="skills-title" className="text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.05]">

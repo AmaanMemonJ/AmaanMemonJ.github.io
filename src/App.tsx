@@ -32,7 +32,7 @@ export default function App() {
         <Skills />
         <Contact />
       </main>
-      <footer className="border-t border-line px-[clamp(1.25rem,3.8vw,6rem)] py-8 text-[0.9375rem] text-muted">
+      <footer className="border-t border-line px-(--gutter) py-8 text-[0.9375rem] text-muted">
         <div className="flex flex-wrap justify-between gap-x-8 gap-y-2">
           <p>
             © {YEAR} {profile.name}
